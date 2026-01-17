@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Analysis | Interactive Dashboard</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- D3.js & D3-Sankey -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+
+    <!-- Project Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Customer Churn Flow Analysis</h1>
+            <p>Explore how contract type and internet service choices impact customer retention.
+                Brush the tenure chart below to filter customers by their length of stay.</p>
+        </div>
+        <div class="controls">
+            <button class="btn-reset" onclick="resetAll()">Reset View</button>
+        </div>
+    </header>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-label">Total Customers</span>
+            <span id="stat-total" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Churn Rate</span>
+            <span id="stat-churn-rate" class="stat-value">0%</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Avg. Tenure</span>
+            <span id="stat-avg-tenure" class="stat-value">0 mo</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Avg. Monthly Charges</span>
+            <span id="stat-avg-charges" class="stat-value">$0</span>
+        </div>
+    </div>
+
+    <main>
+        <!-- Secondary Visualization: Tenure Distribution Filter -->
+        <div class="card span-full">
+            <h2>Filter by Tenure (Months) <span class="badge">Drag to Filter All Charts</span></h2>
+            <div id="filter-container"></div>
+        </div>
+
+        <!-- Primary Visualization: Sankey -->
+        <div class="card span-full">
+            <h2>Customer Journey Flow</h2>
+            <div id="sankey-container"></div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: var(--node-contract)"></div>
+                    <span>Contract Type</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: var(--node-internet)"></div>
+                    <span>Internet Service</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: var(--node-churn-no)"></div>
+                    <span>Retained</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: var(--node-churn-yes)"></div>
+                    <span>Churned</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Churn by Contract Analysis -->
+        <div class="card">
+            <h2>Churn Rate by Contract</h2>
+            <div id="contract-chart-container"></div>
+        </div>
+
+        <!-- Charges vs Tenure Scatter -->
+        <div class="card">
+            <h2>Charges vs. Tenure</h2>
+            <div id="scatter-container"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Interactive Visualization constructed with D3.js.
+            Data is synthetic and represents a typical Telco customer churn dataset.
+            Double-click the background to clear selections.</p>
+    </footer>
+
+    <!-- Global Tooltip Element -->
+    <div id="tooltip" class="tooltip"></div>
+
+    <!-- Project Logic -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
